@@ -125,7 +125,8 @@ const COL = {TN: '#7d3c98', HPT: '#9bd12a', APL: '#ffffff'};
 const NAMA = {TN: 'Taman Nasional', HPT: 'Hutan Produksi Terbatas', APL: 'Areal Penggunaan Lain'};
 Promise.resolve(DATA).then(D => {
   const b1 = [[D.e1[1], D.e1[0]], [D.e1[3], D.e1[2]]], b2 = [[D.e2[1], D.e2[0]], [D.e2[3], D.e2[2]]];
-  const map = L.map('map', {zoomSnap: .25, maxZoom: 19, minZoom: 4});
+  const map = L.map('map', {zoomSnap: .25, maxZoom: 19, minZoom: 4, zoomControl: false});
+  L.control.zoom({position: 'bottomleft'}).addTo(map);
   map.fitBounds(b2);
   map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
   const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom: 19, maxNativeZoom: 18,
